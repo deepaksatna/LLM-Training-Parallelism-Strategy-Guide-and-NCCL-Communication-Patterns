@@ -1,0 +1,77 @@
+# ConfigMap for Training Environment Variables
+# Author: Deepak Soni
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: training-config
+  namespace: llm-benchmark
+data:
+  # ═══════════════════════════════════════════════════════════════
+  # NCCL Configuration
+  # ═══════════════════════════════════════════════════════════════
+  NCCL_DEBUG: "INFO"
+  NCCL_DEBUG_SUBSYS: "ALL"
+  NCCL_IB_DISABLE: "1"
+  NCCL_SOCKET_IFNAME: "eth0"
+  NCCL_TIMEOUT: "1800"
+  NCCL_ASYNC_ERROR_HANDLING: "1"
+
+  # ═══════════════════════════════════════════════════════════════
+  # PyTorch Distributed Configuration
+  # ═══════════════════════════════════════════════════════════════
+  MASTER_PORT: "29500"
+  WORLD_SIZE: "4"
+  NPROC_PER_NODE: "2"
+
+  # ═══════════════════════════════════════════════════════════════
+  # CUDA Configuration
+  # ═══════════════════════════════════════════════════════════════
+  CUDA_VISIBLE_DEVICES: "0,1"
+  PYTORCH_CUDA_ALLOC_CONF: "max_split_size_mb:512"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Paths (FSS Mount)
+  # ═══════════════════════════════════════════════════════════════
+  FSS_BASE_PATH: "/mnt/fss"
+  CHECKPOINT_DIR: "/mnt/fss/checkpoints"
+  LOG_DIR: "/mnt/fss/logs"
+  PROFILING_DIR: "/mnt/fss/profiling"
+  RESULTS_DIR: "/mnt/fss/results"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Training Defaults
+  # ═══════════════════════════════════════════════════════════════
+  DEFAULT_BATCH_SIZE: "4"
+  DEFAULT_SEQ_LENGTH: "1024"
+  DEFAULT_DTYPE: "bfloat16"
+
+---
+# ConfigMap for NCCL Debug Logging Script
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nccl-setup-script
+  namespace: llm-benchmark
+data:
+  setup_nccl.sh: |
+    #!/bin/bash
+    # NCCL Environment Setup Script
+
+    # Determine network interface
+    export NCCL_SOCKET_IFNAME=$(ip route get 8.8.8.8 | awk '{print $5; exit}')
+    echo "NCCL_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}"
+
+    # Set debug logging path
+    export NCCL_DEBUG_FILE="${LOG_DIR}/nccl_${HOSTNAME}_$$_%p.log"
+
+    # Print configuration
+    echo "═══════════════════════════════════════════════════════════════"
+    echo "NCCL Configuration:"
+    echo "  NCCL_DEBUG=${NCCL_DEBUG}"
+    echo "  NCCL_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}"
+    echo "  NCCL_DEBUG_FILE=${NCCL_DEBUG_FILE}"
+    echo "  NCCL_TIMEOUT=${NCCL_TIMEOUT}"
+    echo "═══════════════════════════════════════════════════════════════"
+
+    # Verify GPU visibility
+    nvidia-smi --query-gpu=index,name,memory.total --format=csv

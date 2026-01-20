@@ -1,0 +1,46 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Small Model Configuration (~125M parameters)
+# Author: Deepak Soni
+# ═══════════════════════════════════════════════════════════════════════════════
+# Similar to GPT-2 Small
+# Good for quick iteration and debugging
+# ═══════════════════════════════════════════════════════════════════════════════
+
+model:
+  name: "gpt2-small-benchmark"
+  vocab_size: 50257
+  n_layers: 12
+  n_heads: 12
+  d_model: 768
+  d_ff: 3072
+  max_seq_len: 1024
+  dropout: 0.1
+
+  # Computed values
+  # Parameters: ~125M
+  # Memory footprint: ~500MB (fp32), ~250MB (bf16)
+
+training:
+  batch_size: 4
+  num_microbatches: 4
+  learning_rate: 1.0e-4
+  weight_decay: 0.1
+  gradient_clip: 1.0
+  dtype: "bfloat16"
+
+data:
+  seq_len: 1024
+  num_samples: 10000
+  vocab_size: 50257
+
+benchmark:
+  warmup_steps: 5
+  max_steps: 100
+  log_interval: 10
+  profile_start: 5
+  profile_steps: 10
+
+# Expected metrics (approximate, varies by hardware):
+# - Single GPU throughput: ~50k tokens/sec
+# - 2x A10 DDP: ~90k tokens/sec
+# - 4x A10 DDP: ~160k tokens/sec

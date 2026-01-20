@@ -1,0 +1,62 @@
+{
+  "experiment": "track_c_pipeline_pp2",
+  "rank": 0,
+  "timestamp": "2026-01-20T12:01:25.475783",
+  "metrics": [
+    {
+      "step": 0,
+      "loss": 0.0,
+      "tokens_per_sec": 2992.7704631784763,
+      "step_time_ms": 342.1578809998209,
+      "forward_time_ms": 96.80225800002518,
+      "backward_time_ms": 155.70818700007294,
+      "comm_time_ms": 55.41739999989659,
+      "bubble_fraction": 0.2620060532809113,
+      "memory_allocated_gb": 1.844070912
+    },
+    {
+      "step": 1,
+      "loss": 0.0,
+      "tokens_per_sec": 12353.37947023826,
+      "step_time_ms": 82.89229699994394,
+      "forward_time_ms": 6.219475000307284,
+      "backward_time_ms": 64.71113799989325,
+      "comm_time_ms": 5.028413999298209,
+      "bubble_fraction": 0.14430392729678476,
+      "memory_allocated_gb": 1.845119488
+    },
+    {
+      "step": 2,
+      "loss": 0.0,
+      "tokens_per_sec": 11005.613776589187,
+      "step_time_ms": 93.04342499990526,
+      "forward_time_ms": 5.5265710002458945,
+      "backward_time_ms": 65.9428329995535,
+      "comm_time_ms": 5.554286999995384,
+      "bubble_fraction": 0.23187045188983346,
+      "memory_allocated_gb": 1.845119488
+    },
+    {
+      "step": 3,
+      "loss": 0.0,
+      "tokens_per_sec": 11060.412035338026,
+      "step_time_ms": 92.58244600005128,
+      "forward_time_ms": 5.461283999920852,
+      "backward_time_ms": 65.43164400000023,
+      "comm_time_ms": 5.8216029997311125,
+      "bubble_fraction": 0.2342724667278523,
+      "memory_allocated_gb": 1.845119488
+    },
+    {
+      "step": 4,
+      "loss": 0.0,
+      "tokens_per_sec": 10376.53791006767,
+      "step_time_ms": 98.6841670001013,
+      "forward_time_ms": 5.468962000122701,
+      "backward_time_ms": 71.57236899956843,
+      "comm_time_ms": 5.684867000127269,
+      "bubble_fraction": 0.21931416820276706,
+      "memory_allocated_gb": 1.845119488
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "experiment": "track_b_multi_node_ddp",
+  "timestamp": "2026-01-20T11:25:58.186802",
+  "metrics": [
+    {
+      "step": 0,
+      "loss": 10.986114501953125,
+      "tokens_per_sec": 28352.649247648642,
+      "step_time_ms": 577.8648709999743,
+      "memory_allocated_gb": 5.262235136,
+      "memory_reserved_gb": 6.203375616,
+      "elapsed_time": 0.7156697939999503
+    },
+    {
+      "step": 1,
+      "loss": 10.98907470703125,
+      "tokens_per_sec": 42176.89917739326,
+      "step_time_ms": 388.45909299993764,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 1.1246298979999665
+    },
+    {
+      "step": 2,
+      "loss": 10.996170043945312,
+      "tokens_per_sec": 51275.69622723942,
+      "step_time_ms": 319.5275970001603,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 1.4646053510000456
+    },
+    {
+      "step": 3,
+      "loss": 10.970932006835938,
+      "tokens_per_sec": 52947.32373078265,
+      "step_time_ms": 309.4396249998681,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 1.794375695999861
+    },
+    {
+      "step": 4,
+      "loss": 10.959228515625,
+      "tokens_per_sec": 52045.5472490129,
+      "step_time_ms": 314.8011859998405,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 2.1431444800000463
+    },
+    {
+      "step": 5,
+      "loss": 10.974136352539062,
+      "tokens_per_sec": 53024.849190684225,
+      "step_time_ms": 308.9872059999834,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 2.4724816979999105
+    },
+    {
+      "step": 6,
+      "loss": 10.963470458984375,
+      "tokens_per_sec": 52422.79310281655,
+      "step_time_ms": 312.5358079998932,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 2.805428824000046
+    },
+    {
+      "step": 7,
+      "loss": 10.972091674804688,
+      "tokens_per_sec": 53119.52482509475,
+      "step_time_ms": 308.43649400003414,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 3.1342403419998845
+    },
+    {
+      "step": 8,
+      "loss": 10.946563720703125,
+      "tokens_per_sec": 52665.924575605386,
+      "step_time_ms": 311.09299099989585,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 3.4663570319999053
+    },
+    {
+      "step": 9,
+      "loss": 10.954605102539062,
+      "tokens_per_sec": 52851.02284713712,
+      "step_time_ms": 310.00346099995113,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 3.796793790000038
+    },
+    {
+      "step": 10,
+      "loss": 10.948028564453125,
+      "tokens_per_sec": 52988.780343729355,
+      "step_time_ms": 309.1975300001195,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 4.126301546999912
+    },
+    {
+      "step": 11,
+      "loss": 10.943191528320312,
+      "tokens_per_sec": 53346.94340280237,
+      "step_time_ms": 307.12162600002557,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 4.45493770600001
+    },
+    {
+      "step": 12,
+      "loss": 10.939132690429688,
+      "tokens_per_sec": 52875.7554614655,
+      "step_time_ms": 309.85845700001846,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 4.786362382999869
+    },
+    {
+      "step": 13,
+      "loss": 10.9407958984375,
+      "tokens_per_sec": 52899.337832609235,
+      "step_time_ms": 309.720322999965,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 5.117283245999943
+    },
+    {
+      "step": 14,
+      "loss": 10.938690185546875,
+      "tokens_per_sec": 52875.28704547888,
+      "step_time_ms": 309.86120199986544,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 5.448756789000072
+    },
+    {
+      "step": 15,
+      "loss": 10.923187255859375,
+      "tokens_per_sec": 52909.61737537858,
+      "step_time_ms": 309.6601490001376,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 5.779638992999935
+    },
+    {
+      "step": 16,
+      "loss": 10.916183471679688,
+      "tokens_per_sec": 52617.77475962468,
+      "step_time_ms": 311.37766799997735,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 6.112255828999878
+    },
+    {
+      "step": 17,
+      "loss": 10.924942016601562,
+      "tokens_per_sec": 52992.81602230852,
+      "step_time_ms": 309.1739829999369,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 6.442123644000048
+    },
+    {
+      "step": 18,
+      "loss": 10.916656494140625,
+      "tokens_per_sec": 52897.43078074296,
+      "step_time_ms": 309.7314890001144,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 6.773043342999927
+    },
+    {
+      "step": 19,
+      "loss": 10.907333374023438,
+      "tokens_per_sec": 52588.28048149387,
+      "step_time_ms": 311.55230500007747,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 7.105879776999927
+    },
+    {
+      "step": 20,
+      "loss": 10.91748046875,
+      "tokens_per_sec": 52885.22538771193,
+      "step_time_ms": 309.8029719999431,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 7.43617102799999
+    },
+    {
+      "step": 21,
+      "loss": 10.911544799804688,
+      "tokens_per_sec": 48691.25635738852,
+      "step_time_ms": 336.48751800001264,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 7.793999606999932
+    },
+    {
+      "step": 22,
+      "loss": 10.910079956054688,
+      "tokens_per_sec": 52415.27752930429,
+      "step_time_ms": 312.5806210000519,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 8.127635156999986
+    },
+    {
+      "step": 23,
+      "loss": 10.901687622070312,
+      "tokens_per_sec": 53047.38564891261,
+      "step_time_ms": 308.8559370000894,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 8.45703837699989
+    },
+    {
+      "step": 24,
+      "loss": 10.901748657226562,
+      "tokens_per_sec": 52855.00312540353,
+      "step_time_ms": 309.9801160001334,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 8.787513517999969
+    },
+    {
+      "step": 25,
+      "loss": 10.904861450195312,
+      "tokens_per_sec": 53120.25367826203,
+      "step_time_ms": 308.4322619999966,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 9.11729383199986
+    },
+    {
+      "step": 26,
+      "loss": 10.891891479492188,
+      "tokens_per_sec": 52938.04433592452,
+      "step_time_ms": 309.4938659999116,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 9.44693620399994
+    },
+    {
+      "step": 27,
+      "loss": 10.901031494140625,
+      "tokens_per_sec": 53288.49744624893,
+      "step_time_ms": 307.45847200000753,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 9.77582712100002
+    },
+    {
+      "step": 28,
+      "loss": 10.89031982421875,
+      "tokens_per_sec": 53128.87674365851,
+      "step_time_ms": 308.38220200007527,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 10.10465064799996
+    },
+    {
+      "step": 29,
+      "loss": 10.8846435546875,
+      "tokens_per_sec": 53217.48448239977,
+      "step_time_ms": 307.8687419999824,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 10.433819713000048
+    },
+    {
+      "step": 30,
+      "loss": 10.882247924804688,
+      "tokens_per_sec": 52583.88443040783,
+      "step_time_ms": 311.5783509999801,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 10.76647065599991
+    },
+    {
+      "step": 31,
+      "loss": 10.872726440429688,
+      "tokens_per_sec": 52379.664187448216,
+      "step_time_ms": 312.7931470000931,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 11.10064462199989
+    },
+    {
+      "step": 32,
+      "loss": 10.883071899414062,
+      "tokens_per_sec": 51985.96425925504,
+      "step_time_ms": 315.1619909999681,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 11.437072054000055
+    },
+    {
+      "step": 33,
+      "loss": 10.883804321289062,
+      "tokens_per_sec": 51886.95244249273,
+      "step_time_ms": 315.7633899998018,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 11.774189177999915
+    },
+    {
+      "step": 34,
+      "loss": 10.885635375976562,
+      "tokens_per_sec": 52731.51636437703,
+      "step_time_ms": 310.7060280001406,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 12.10619915899997
+    },
+    {
+      "step": 35,
+      "loss": 10.886550903320312,
+      "tokens_per_sec": 52844.70200950324,
+      "step_time_ms": 310.0405409998075,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 12.43645886299987
+    },
+    {
+      "step": 36,
+      "loss": 10.872390747070312,
+      "tokens_per_sec": 52690.96952518998,
+      "step_time_ms": 310.9451230000104,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 12.76851849600007
+    },
+    {
+      "step": 37,
+      "loss": 10.876358032226562,
+      "tokens_per_sec": 53023.92852677126,
+      "step_time_ms": 308.99257099986244,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 13.098774274999869
+    },
+    {
+      "step": 38,
+      "loss": 10.879196166992188,
+      "tokens_per_sec": 52776.92708197903,
+      "step_time_ms": 310.43868799997654,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 13.43106456999999
+    },
+    {
+      "step": 39,
+      "loss": 10.88128662109375,
+      "tokens_per_sec": 53010.65032624933,
+      "step_time_ms": 309.06996800013076,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 13.76161050099995
+    },
+    {
+      "step": 40,
+      "loss": 10.871795654296875,
+      "tokens_per_sec": 52899.12621585383,
+      "step_time_ms": 309.72156199982237,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 14.09184806899998
+    },
+    {
+      "step": 41,
+      "loss": 10.87042236328125,
+      "tokens_per_sec": 53024.6981755796,
+      "step_time_ms": 308.9880859999994,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 14.421439830000054
+    },
+    {
+      "step": 42,
+      "loss": 10.871841430664062,
+      "tokens_per_sec": 53230.82397013395,
+      "step_time_ms": 307.791590999841,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 14.749969624999949
+    },
+    {
+      "step": 43,
+      "loss": 10.871475219726562,
+      "tokens_per_sec": 52440.55389990229,
+      "step_time_ms": 312.42995699994935,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 15.08279775899996
+    },
+    {
+      "step": 44,
+      "loss": 10.872955322265625,
+      "tokens_per_sec": 52707.04699460893,
+      "step_time_ms": 310.85027399990395,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 15.413744903999941
+    },
+    {
+      "step": 45,
+      "loss": 10.8699951171875,
+      "tokens_per_sec": 52362.12466760172,
+      "step_time_ms": 312.8979220000474,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 15.747068616999968
+    },
+    {
+      "step": 46,
+      "loss": 10.87115478515625,
+      "tokens_per_sec": 53052.74132200655,
+      "step_time_ms": 308.8247579999006,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 16.07635565999999
+    },
+    {
+      "step": 47,
+      "loss": 10.865066528320312,
+      "tokens_per_sec": 52933.31701481017,
+      "step_time_ms": 309.52150600001005,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 16.406338413999947
+    },
+    {
+      "step": 48,
+      "loss": 10.858856201171875,
+      "tokens_per_sec": 53201.73316597614,
+      "step_time_ms": 307.9598919998716,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 16.73468530199989
+    },
+    {
+      "step": 49,
+      "loss": 10.858505249023438,
+      "tokens_per_sec": 52621.47711672849,
+      "step_time_ms": 311.35575999996945,
+      "memory_allocated_gb": 6.26686464,
+      "memory_reserved_gb": 7.4448896,
+      "elapsed_time": 17.066378646999965
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Headless Service for Distributed Training Discovery
+# Author: Deepak Soni
+# This enables stable DNS names for worker pods:
+#   worker-0.llm-benchmark-svc.llm-benchmark.svc.cluster.local
+#   worker-1.llm-benchmark-svc.llm-benchmark.svc.cluster.local
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-benchmark-svc
+  namespace: llm-benchmark
+  labels:
+    app: llm-parallelism-benchmark
+spec:
+  # Headless service - no cluster IP, enables direct pod DNS
+  clusterIP: None
+  selector:
+    app: llm-worker
+  ports:
+    # PyTorch distributed port
+    - name: torch-dist
+      port: 29500
+      targetPort: 29500
+      protocol: TCP
+    # NCCL communication port range
+    - name: nccl-1
+      port: 29400
+      targetPort: 29400
+      protocol: TCP
+    # SSH for debugging (optional)
+    - name: ssh
+      port: 22
+      targetPort: 22
+      protocol: TCP
+  # Publish endpoints even when not ready (helps with initial sync)
+  publishNotReadyAddresses: true

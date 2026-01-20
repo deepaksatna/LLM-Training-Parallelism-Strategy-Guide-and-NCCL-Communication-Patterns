@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Medium Model Configuration (~350M parameters)
+# Author: Deepak Soni
+# ═══════════════════════════════════════════════════════════════════════════════
+# Similar to GPT-2 Medium
+# Requires more memory, benefits more from parallelism
+# ═══════════════════════════════════════════════════════════════════════════════
+
+model:
+  name: "gpt2-medium-benchmark"
+  vocab_size: 50257
+  n_layers: 24
+  n_heads: 16
+  d_model: 1024
+  d_ff: 4096
+  max_seq_len: 1024
+  dropout: 0.1
+
+  # Computed values
+  # Parameters: ~350M
+  # Memory footprint: ~1.4GB (fp32), ~700MB (bf16)
+
+training:
+  batch_size: 2
+  num_microbatches: 4
+  learning_rate: 5.0e-5
+  weight_decay: 0.1
+  gradient_clip: 1.0
+  dtype: "bfloat16"
+
+data:
+  seq_len: 1024
+  num_samples: 10000
+  vocab_size: 50257
+
+benchmark:
+  warmup_steps: 5
+  max_steps: 100
+  log_interval: 10
+  profile_start: 5
+  profile_steps: 10
+
+# Expected metrics (approximate, varies by hardware):
+# - Single GPU throughput: ~25k tokens/sec
+# - 2x A10 DDP: ~45k tokens/sec
+# - 4x A10 DDP: ~80k tokens/sec
+# - PP=2 + TP=2: ~70k tokens/sec (communication overhead)
+
+# Notes:
+# - Medium model shows clearer benefits of parallelism
+# - Tensor parallelism helps with memory for larger batch sizes
+# - Pipeline parallelism reduces per-GPU memory requirements

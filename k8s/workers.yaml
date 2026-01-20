@@ -1,0 +1,206 @@
+# StatefulSet for GPU Worker Pods
+# Author: Deepak Soni
+# Uses StatefulSet for:
+#   1. Stable network identities (worker-0, worker-1)
+#   2. Ordered pod creation
+#   3. Predictable DNS names for distributed training
+#
+# Deployment Pattern: 1 Pod per Node, 2 GPUs per Pod
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: worker
+  namespace: llm-benchmark
+  labels:
+    app: llm-parallelism-benchmark
+spec:
+  serviceName: llm-benchmark-svc
+  replicas: 2  # 2 nodes
+  podManagementPolicy: Parallel  # Start both pods simultaneously
+  selector:
+    matchLabels:
+      app: llm-worker
+  template:
+    metadata:
+      labels:
+        app: llm-worker
+      annotations:
+        # Prometheus metrics scraping (optional)
+        prometheus.io/scrape: "false"
+    spec:
+      # ═══════════════════════════════════════════════════════════════
+      # NODE SCHEDULING
+      # ═══════════════════════════════════════════════════════════════
+      # Ensure pods land on different GPU nodes
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: llm-worker
+              topologyKey: kubernetes.io/hostname
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu
+                    operator: Exists
+
+      # Tolerate GPU node taints
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"
+
+      # ═══════════════════════════════════════════════════════════════
+      # CONTAINERS
+      # ═══════════════════════════════════════════════════════════════
+      containers:
+        - name: trainer
+          # PyTorch image with CUDA support
+          # Use NVIDIA NGC image for best compatibility
+          image: docker.io/pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel
+          imagePullPolicy: IfNotPresent
+
+          # Keep pod running for interactive use
+          command: ["sleep", "infinity"]
+
+          # ═══════════════════════════════════════════════════════════
+          # ENVIRONMENT VARIABLES
+          # ═══════════════════════════════════════════════════════════
+          envFrom:
+            - configMapRef:
+                name: training-config
+          env:
+            # Pod-specific variables (computed at runtime)
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            # Node rank derived from pod name (worker-0 -> 0, worker-1 -> 1)
+            - name: NODE_RANK
+              value: "$(echo $POD_NAME | sed 's/worker-//')"
+            # Master address (always worker-0)
+            - name: MASTER_ADDR
+              value: "worker-0.llm-benchmark-svc.llm-benchmark.svc.cluster.local"
+            # NCCL log file path
+            - name: NCCL_DEBUG_FILE
+              value: "/mnt/fss/logs/nccl_$(POD_NAME).log"
+
+          # ═══════════════════════════════════════════════════════════
+          # RESOURCE REQUESTS/LIMITS
+          # ═══════════════════════════════════════════════════════════
+          resources:
+            requests:
+              nvidia.com/gpu: "2"
+              memory: "64Gi"
+              cpu: "8"
+            limits:
+              nvidia.com/gpu: "2"
+              memory: "128Gi"
+              cpu: "16"
+
+          # ═══════════════════════════════════════════════════════════
+          # VOLUME MOUNTS
+          # ═══════════════════════════════════════════════════════════
+          volumeMounts:
+            # FSS mount for data, checkpoints, logs
+            - name: fss-storage
+              mountPath: /mnt/fss
+            # Shared memory for NCCL
+            - name: dshm
+              mountPath: /dev/shm
+            # Scripts from ConfigMap
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+
+          # ═══════════════════════════════════════════════════════════
+          # SECURITY CONTEXT
+          # ═══════════════════════════════════════════════════════════
+          securityContext:
+            privileged: false
+            capabilities:
+              add:
+                - IPC_LOCK  # Required for NCCL shared memory
+                - SYS_PTRACE  # Required for Nsight profiling
+
+          # ═══════════════════════════════════════════════════════════
+          # PROBES
+          # ═══════════════════════════════════════════════════════════
+          # Liveness probe - check GPU is accessible
+          livenessProbe:
+            exec:
+              command:
+                - nvidia-smi
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            failureThreshold: 3
+
+          # Readiness probe - check training environment
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import torch; assert torch.cuda.is_available()"
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            failureThreshold: 3
+
+      # ═══════════════════════════════════════════════════════════════
+      # VOLUMES
+      # ═══════════════════════════════════════════════════════════════
+      volumes:
+        # OCI FSS via hostPath (assumes FSS is mounted on node at /mnt/coecommonfss)
+        - name: fss-storage
+          hostPath:
+            path: /mnt/coecommonfss/llmcore/training-parallelism
+            type: DirectoryOrCreate
+
+        # Shared memory for NCCL (increase from default 64MB)
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: "16Gi"
+
+        # Scripts ConfigMap
+        - name: scripts
+          configMap:
+            name: nccl-setup-script
+            defaultMode: 0755
+
+      # ═══════════════════════════════════════════════════════════════
+      # POD SETTINGS
+      # ═══════════════════════════════════════════════════════════════
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+
+      # DNS configuration for service discovery
+      dnsPolicy: ClusterFirst
+      subdomain: llm-benchmark-svc
+
+      # Host settings
+      hostNetwork: false
+      hostIPC: true  # Required for NCCL shared memory between GPUs
+
+---
+# Alternative: Using PersistentVolumeClaim for FSS (CSI approach)
+# Uncomment if using OCI CSI driver instead of hostPath
+#
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: fss-pvc
+#   namespace: llm-benchmark
+# spec:
+#   accessModes:
+#     - ReadWriteMany
+#   storageClassName: oci-fss
+#   resources:
+#     requests:
+#       storage: 1Ti

@@ -1,0 +1,9 @@
+# Namespace for LLM Training Parallelism Benchmark
+# Author: Deepak Soni
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-benchmark
+  labels:
+    app: llm-parallelism-benchmark
+    environment: research
