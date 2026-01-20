@@ -13,6 +13,35 @@ A practical guide for selecting the right parallelism strategy for Large Languag
 
 ---
 
+> **Important Note on Hardware & Expected Results**
+>
+> This guide was developed using **NVIDIA A10 GPUs** (24GB VRAM, PCIe-connected, no NVLink). The A10 is a workstation/inference-class GPU with limited memory bandwidth and no high-speed GPU-to-GPU interconnect. As a result:
+>
+> | Hardware Aspect | A10 (This Guide) | Datacenter GPUs (A100/H100/H200/GB200) |
+> |-----------------|------------------|----------------------------------------|
+> | GPU Memory | 24 GB | 40-192 GB |
+> | GPU Interconnect | PCIe Gen4 | NVLink (600-900 GB/s) |
+> | Network | 10-25 GbE | InfiniBand (200-400 Gb/s) |
+> | Tensor Parallelism | Limited benefit | Highly efficient |
+> | Pipeline Bubbles | More pronounced | Better hidden with faster comm |
+>
+> **What This Means:**
+> - **Throughput numbers will be significantly higher** on production GPU clusters (A100, H100, H200, GB200) due to NVLink enabling near-instantaneous GPU-to-GPU communication
+> - **Tensor Parallelism scales much better** with NVLink—our A10 results underestimate TP benefits on datacenter hardware
+> - **Pipeline bubble overhead decreases** when using InfiniBand and NVLink, as activation transfers complete faster
+> - **Hybrid parallelism (PP×TP) becomes essential** for 100B+ parameter models on high-end clusters
+>
+> **Purpose of This Guide:**
+> The goal is not to provide absolute performance numbers, but to demonstrate **how to evaluate and compare parallelism strategies** before committing to expensive large-scale training runs. Use this methodology to:
+> 1. Understand NCCL communication patterns for each strategy
+> 2. Profile and identify bottlenecks in your specific infrastructure
+> 3. Make informed decisions about parallelism configuration
+> 4. Validate your distributed training setup before scaling up
+>
+> Always run similar benchmarks on your target hardware to establish baseline metrics before production training.
+
+---
+
 ## Strategy Comparison & Performance Analysis
 
 ### Throughput by Parallelism Strategy
